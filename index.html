@@ -79,13 +79,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .btn.primary:active{transform:translateY(3px);box-shadow:0 1px 0 var(--berry-d)}
 .btn.ghost{margin-top:14px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.34)}
 .btn.ghost:active{background:rgba(255,255,255,.08)}
-.btn.link{margin-top:6px;height:44px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
+.btn.link{margin:6px 0 2px;height:44px;font-size:14px;font-weight:500;letter-spacing:0;color:var(--gold);text-decoration:underline;text-underline-offset:4px}
 .fine{margin:14px 0 0;font-size:12px;line-height:1.6;color:var(--mute)}
 .big{display:flex;align-items:baseline;gap:6px;margin:0 0 2px}
 .big b{font-size:76px;font-weight:800;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
 .big span{font-size:18px;color:var(--mute)}
 .rank{margin:8px 0 0;font-family:var(--serif);font-weight:900;font-size:24px;letter-spacing:.04em}
-#ovOver .fine{margin:10px 0 22px}
+#ovOver .fine{margin:8px 0 12px}
 
 /* 页脚 */
 #foot{width:var(--gw);flex:none;padding-top:13px;text-align:center}
@@ -150,9 +150,9 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
         <div class="big"><b id="overScore">0</b><span>分</span></div>
         <p class="rank" id="overRank"></p>
         <p class="fine" id="overBest"></p>
+        <button id="btnRevive" class="btn link" type="button" hidden>复活接着玩</button>
         <button id="btnAgain" class="btn primary" type="button">再来一局</button>
         <button id="btnShare" class="btn ghost" type="button">晒战绩</button>
-        <button id="btnRevive" class="btn link" type="button" hidden>复活接着玩</button>
       </section>
     </div>
   </main>

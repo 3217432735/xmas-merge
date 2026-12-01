@@ -152,7 +152,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
         <p class="fine" id="overBest"></p>
         <button id="btnAgain" class="btn primary" type="button">再来一局</button>
         <button id="btnShare" class="btn ghost" type="button">晒战绩</button>
-        <button id="btnRevive" class="btn link" type="button" hidden>复活接着玩（打赏随意）</button>
+        <button id="btnRevive" class="btn link" type="button" hidden>复活接着玩</button>
       </section>
     </div>
   </main>
@@ -161,6 +161,17 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
     <div id="chain" aria-label="合成顺序"></div>
     <p id="note"></p>
   </footer>
+</div>
+
+<div id="joke" class="sheet" hidden>
+  <div class="card" role="dialog" aria-modal="true" aria-labelledby="jokeTitle">
+    <button class="x" type="button" data-close aria-label="关闭">×</button>
+    <h2 id="jokeTitle">复活一次</h2>
+    <p class="lead">本来想收你钱的。</p>
+    <p class="lead">算了，不收。点一下就能接着玩——<b>提前祝你圣诞快乐。</b></p>
+    <button id="btnJokeGo" class="btn primary" type="button">那就复活吧</button>
+    <p class="fine">这次免费，下次再说。</p>
+  </div>
 </div>
 
 <div id="tip" class="sheet" hidden>
@@ -754,7 +765,7 @@ function showOver() {
   $('overScore').textContent = s;
   $('overRank').textContent = '「' + rankOf(s) + '」';
   $('overBest').textContent = '今日最高 ' + dayBest + ' · 历史最高 ' + best;
-  $('btnRevive').hidden = world.revived || !(tipReady || DEV);
+  $('btnRevive').hidden = world.revived;
   $('ovOver').hidden = false;
 }
 
@@ -930,7 +941,8 @@ addEventListener('keydown', e => {
 $('btnStart').onclick = () => { Sfx.unlock(); newGame(); };
 $('btnAgain').onclick = () => { Sfx.unlock(); newGame(); };
 $('btnShare').onclick = showPoster;
-$('btnRevive').onclick = () => openTip(true);
+$('btnRevive').onclick = () => openSheet('joke');
+$('btnJokeGo').onclick = doRevive;
 $('btnReviveGo').onclick = doRevive;
 $('btnTip').onclick = () => openTip(false);
 $('btnSound').onclick = () => { Sfx.muted = !Sfx.muted; store.set('xm_mute', Sfx.muted); if (!Sfx.muted) { Sfx.unlock(); setTimeout(() => Sfx.merge(3), 60); } drawSoundIcon(); };
